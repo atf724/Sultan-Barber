@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SULTAN BARBER — барбершоп и мужской клуб в Алматы</title>
+<meta name="description" content="SULTAN BARBER — премиальный барбершоп в Алматы. Онлайн-запись, скидка 20% на первый визит.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#121214;--card:#1C1C20;--acc:#D97736;--txt:#F4F4F6;--mut:#A1A1AA;--line:#2c2c32;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;min-width:320px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,.logo{font-family:Oswald,Montserrat,sans-serif;font-weight:600;line-height:1.15}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:64px}
+.h2{font-size:clamp(28px,6vw,42px);margin-bottom:10px;text-transform:uppercase;letter-spacing:.02em}
+.lead{color:var(--mut);max-width:560px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--acc);background:var(--acc);color:#121214;font-weight:600;padding:13px 24px;border-radius:var(--r);transition:.2s;text-align:center}
+.btn:hover{background:#e88a4b}
+.btn.ghost{background:transparent;color:var(--txt);border-color:#52525b}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn.sm{padding:9px 16px;font-size:14px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(18,18,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.logo{font-size:22px;letter-spacing:.12em;margin-right:auto;white-space:nowrap}
+.logo b{color:var(--acc);font-weight:700}
+nav{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+nav a:hover{color:var(--txt)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;padding:6px 10px;font-size:13px;font-weight:600;color:var(--mut)}
+.lang button.on{background:var(--acc);color:#121214}
+.burger{display:none;background:none;border:0;width:40px;height:40px;position:relative}
+.burger i{position:absolute;left:9px;right:9px;height:2px;background:var(--txt);transition:.25s}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:19px}.burger i:nth-child(3){top:24px}
+.burger.open i:nth-child(1){top:19px;transform:rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){top:19px;transform:rotate(-45deg)}
+@media(max-width:900px){
+ .burger{display:block}
+ .bar>.btn{display:none}
+ nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:16px}
+ nav.open{max-height:420px}
+ nav a{padding:15px 20px;border-top:1px solid var(--line)}
+ nav .btn{margin:14px 20px 18px;color:#121214;border-top:0}
+}
+@media(min-width:901px){nav .mob{display:none}}
+/* hero */
+.hero{min-height:calc(100svh - 64px);display:flex;align-items:center;padding:64px 0;background:#1a1a1e linear-gradient(180deg,rgba(18,18,20,.72),rgba(18,18,20,.92)),url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=70") center/cover}
+.hero h1{font-size:clamp(32px,7.5vw,64px);max-width:860px;margin-bottom:20px;text-transform:uppercase}
+.hero p{color:#d4d4d8;max-width:620px;font-size:clamp(16px,2.4vw,19px);margin-bottom:30px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(28,28,32,.85);padding:9px 14px;border-radius:999px;font-size:14px}
+.badge svg{color:var(--acc);fill:var(--acc);width:16px;height:16px}
+/* tabs & services */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:999px;color:var(--mut);font-size:14px;transition:.2s}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#121214;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:20px;letter-spacing:.02em}
+.card p{color:var(--mut);font-size:15px;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mut);font-size:14px}
+.meta svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.price{font:600 24px Oswald,sans-serif;color:var(--acc);white-space:nowrap}
+/* barbers */
+.bcard{padding:0;overflow:hidden}
+.bcard .ph{aspect-ratio:4/4.4;background:#26262b;position:relative}
+.bcard .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25)}
+.bcard .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(28,28,32,.95))}
+.bcard .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.role{color:var(--acc);font-weight:500;font-size:14px}
+/* booking */
+.book{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,36px);display:grid;gap:28px;grid-template-columns:1fr 340px;align-items:start}
+.step{margin-bottom:26px}
+.step h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.step h3 span{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#121214;display:grid;place-items:center;font:600 14px Inter,sans-serif;flex:none}
+select,input[type=text]{width:100%;background:var(--bg);border:1px solid #3f3f46;border-radius:var(--r);padding:13px 14px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:1px solid #3f3f46;border-radius:var(--r);padding:10px 14px;font-size:14px;transition:.15s}
+.chip.on{border-color:var(--acc);background:rgba(217,119,54,.16);color:var(--acc);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.slots .chip{padding:10px 0;text-align:center}
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:sticky;top:84px;display:grid;gap:10px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+.sum dt{color:var(--mut)}.sum dd{text-align:right;overflow-wrap:anywhere}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.tot b{font:600 28px Oswald,sans-serif;color:var(--acc)}
+.tot s{color:var(--mut);font-size:14px;margin-right:8px}
+.sw{display:flex;align-items:center;gap:12px;cursor:pointer;margin-top:14px}
+.sw input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.err{color:#f87171;font-size:14px;min-height:20px}
+@media(max-width:860px){.book{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:480px){.slots{grid-template-columns:repeat(3,1fr)}section{padding:56px 0}.grid{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:760px}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;background:none;border:0;text-align:left;padding:18px 0;display:flex;justify-content:space-between;gap:14px;font-weight:500;font-size:17px}
+.q button svg{flex:none;color:var(--acc);transition:transform .25s}
+.q.open button svg{transform:rotate(180deg)}
+.q .a{max-height:0;overflow:hidden;color:var(--mut);transition:max-height .3s ease}
+.q.open .a{max-height:200px}
+.q .a p{padding-bottom:18px}
+.rev p{color:#d4d4d8;font-style:italic}
+.rev .who{font-weight:600;font-style:normal;color:var(--txt);font-size:14px}
+.stars{color:var(--acc);letter-spacing:2px}
+/* footer */
+footer{background:#0d0d0f;border-top:1px solid var(--line);padding:56px 0 28px}
+.fg{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:36px}
+.fg h4{font:600 14px Inter,sans-serif;color:var(--mut);margin-bottom:6px}
+.fg a:hover{color:var(--acc)}
+.copy{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a href="#top" class="logo">SULTAN <b>BARBER</b></a>
+  <nav id="nav">
+   <a href="#services" data-t="n1"></a><a href="#barbers" data-t="n2"></a><a href="#booking" data-t="n3"></a><a href="#reviews" data-t="n4"></a><a href="#contacts" data-t="n5"></a>
+   <a href="#booking" class="btn mob" data-t="cta"></a>
+  </nav>
+  <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="kz">KZ</button></div>
+  <a href="#booking" class="btn sm" data-t="cta"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <h1 data-t="h1"></h1>
+ <p data-t="sub"></p>
+ <div class="row"><a href="#booking" class="btn" data-t="hb1"></a><a href="#services" class="btn ghost" data-t="hb2"></a></div>
+ <div class="badge"><i data-lucide="star"></i><span data-t="badge"></span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <h2 class="h2" data-t="st"></h2><p class="lead" data-t="ss"></p>
+ <div class="tabs" id="tabs"></div>
+ <div class="grid" id="svcGrid"></div>
+</div></section>
+
+<section id="barbers" style="background:#16161a"><div class="wrap">
+ <h2 class="h2" data-t="bt"></h2><p class="lead" data-t="bs"></p>
+ <div class="grid" id="barGrid"></div>
+</div></section>
+
+<section id="booking"><div class="wrap">
+ <h2 class="h2" data-t="ot"></h2><p class="lead" data-t="os"></p>
+ <div class="book">
+  <div>
+   <div class="step"><h3><span>1</span><em data-t="s1" style="font-style:normal"></em></h3><select id="selSvc" aria-label="service"></select></div>
+   <div class="step"><h3><span>2</span><em data-t="s2" style="font-style:normal"></em></h3><div class="chips" id="barChips"></div></div>
+   <div class="step"><h3><span>3</span><em data-t="s3" style="font-style:normal"></em></h3><div class="chips" id="dayChips"></div><div class="slots" id="slots"></div></div>
+   <div class="step" style="margin:0"><h3><span>4</span><em data-t="s4" style="font-style:normal"></em></h3>
+    <input type="text" id="name" maxlength="40" autocomplete="name">
+    <label class="sw"><input type="checkbox" id="first" checked><span data-t="first"></span></label>
+   </div>
+  </div>
+  <aside class="sum">
+   <dl id="sumList"></dl>
+   <div class="tot"><span data-t="total"></span><span><s id="oldP"></s><b id="newP">0 ₸</b></span></div>
+   <div class="err" id="err" role="alert"></div>
+   <button class="btn" id="confirm" data-t="wa"></button>
+  </aside>
+ </div>
+</div></section>
+
+<section id="reviews" style="background:#16161a"><div class="wrap">
+ <h2 class="h2" data-t="rt"></h2>
+ <div class="grid" id="revGrid" style="margin-bottom:56px"></div>
+ <h2 class="h2" data-t="ft"></h2>
+ <div class="faq" id="faq"></div>
+</div></section>
+</main>
+
+<footer id="contacts"><div class="wrap">
+ <div class="fg">
+  <div><div class="logo" style="margin-bottom:10px">SULTAN <b>BARBER</b></div><p style="color:var(--mut)" data-t="fa"></p></div>
+  <div><h4 data-t="c1"></h4><p data-t="addr"></p></div>
+  <div><h4 data-t="c2"></h4><p data-t="hours"></p></div>
+  <div><h4 data-t="c3"></h4><p><a href="tel:+77010000000">+7 (701) 000-00-00</a></p>
+   <p><a href="https://instagram.com/sultanbarber.almaty" target="_blank" rel="noopener">Instagram</a> · <a href="https://2gis.kz/almaty" target="_blank" rel="noopener">2ГИС</a></p></div>
+ </div>
+ <div class="copy">© 2026 SULTAN BARBER. Almaty, Kazakhstan.</div>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var WA="77010000000";
+var T={
+ru:{n1:"Услуги и цены",n2:"Барберы",n3:"Онлайн-запись",n4:"Отзывы",n5:"Контакты",cta:"Записаться",
+h1:"Безупречная мужская стрижка и атмосфера закрытого клуба в центре Алматы",
+sub:"Подбираем форму стрижки и бороды под черты лица. Бесплатный эспрессо, лимонад или напиток каждому гостю и скидка 20% на первый визит",
+hb1:"Записаться онлайн",hb2:"Прайс-лист",badge:"Рейтинг 4.9 ★ на основе 450+ отзывов в 2ГИС",
+st:"Прайс-лист и услуги",ss:"Цены указаны за одну услугу. Первый визит — скидка 20%.",
+bt:"Наши барберы",bs:"Мастера, к которым возвращаются. Выберите своего или доверьтесь любому свободному.",
+ot:"Онлайн-запись",os:"Четыре шага, и мы ждём вас в кресле. Подтверждение придёт в WhatsApp.",
+s1:"Услуга",s2:"Мастер",s3:"Дата и время",s4:"Ваши данные",first:"Первый визит (скидка 20%)",total:"Итого",
+wa:"Подтвердить запись в WhatsApp",namePh:"Ваше имя",any:"Любой свободный мастер",
+rt:"Отзывы клиентов",ft:"Частые вопросы",fa:"Премиальный барбершоп и мужской клуб в центре Алматы.",
+c1:"Адрес",c2:"График работы",c3:"Телефон и соцсети",addr:"г. Алматы, ул. Желтоксан, 115",hours:"Ежедневно, 10:00–22:00",
+pick:"Выбрать",book:"Записаться к мастеру",min:"мин",
+lSvc:"Услуга",lBar:"Мастер",lWhen:"Когда",lName:"Имя",lDisc:"скидка 20%",
+err:"Выберите услугу и время, укажите имя.",days:["Сегодня","Завтра","Послезавтра"],
+tabs:{all:"Все услуги",cut:"Стрижки",beard:"Борода и бритьё",care:"Комплексы и уход"},
+msg:function(o){return "Здравствуйте! Хочу записаться в SULTAN BARBER.\nУслуга: "+o.s+"\nМастер: "+o.b+"\nВремя: "+o.w+"\nИмя: "+o.n+"\nИтого: "+o.p+(o.d?" (скидка 20% на первый визит)":"")}},
+kz:{n1:"Қызметтер мен бағалар",n2:"Барберлер",n3:"Онлайн жазылу",n4:"Пікірлер",n5:"Байланыс",cta:"Жазылу",
+h1:"Мінсіз ерлер шаш қиюы және Алматы орталығындағы жабық клуб атмосферасы",
+sub:"Бет сипатына қарай шаш пен сақал пішімін таңдаймыз. Әр қонаққа тегін эспрессо, лимонад немесе сусын және алғашқы визитке 20% жеңілдік",
+hb1:"Онлайн жазылу",hb2:"Прайс-парақ",badge:"2ГИС-тегі 450+ пікір негізінде 4.9 ★ рейтинг",
+st:"Бағалар мен қызметтер",ss:"Бағалар бір қызмет үшін көрсетілген. Алғашқы визитке 20% жеңілдік.",
+bt:"Біздің барберлер",bs:"Қайта оралатын шеберлер. Өз шеберіңізді таңдаңыз немесе кез келген бос шеберге сеніңіз.",
+ot:"Онлайн жазылу",os:"Төрт қадам, содан кейін біз сізді күтеміз. Растау WhatsApp-қа келеді.",
+s1:"Қызмет",s2:"Шебер",s3:"Күні мен уақыты",s4:"Деректеріңіз",first:"Алғашқы визит (20% жеңілдік)",total:"Барлығы",
+wa:"WhatsApp арқылы растау",namePh:"Атыңыз",any:"Кез келген бос шебер",
+rt:"Клиенттер пікірлері",ft:"Жиі қойылатын сұрақтар",fa:"Алматы орталығындағы премиум барбершоп және ерлер клубы.",
+c1:"Мекенжай",c2:"Жұмыс уақыты",c3:"Телефон және әлеуметтік желілер",addr:"Алматы қ., Желтоқсан к-сі, 115",hours:"Күн сайын, 10:00–22:00",
+pick:"Таңдау",book:"Шеберге жазылу",min:"мин",
+lSvc:"Қызмет",lBar:"Шебер",lWhen:"Уақыты",lName:"Аты",lDisc:"20% жеңілдік",
+err:"Қызмет пен уақытты таңдап, атыңызды жазыңыз.",days:["Бүгін","Ертең","Бүрсігүні"],
+tabs:{all:"Барлық қызметтер",cut:"Шаш қию",beard:"Сақал және қыру",care:"Кешендер мен күтім"},
+msg:function(o){return "Сәлеметсіз бе! SULTAN BARBER-ге жазылғым келеді.\nҚызмет: "+o.s+"\nШебер: "+o.b+"\nУақыты: "+o.w+"\nАты: "+o.n+"\nБарлығы: "+o.p+(o.d?" (алғашқы визитке 20% жеңілдік)":"")}}
+};
+var SV=[
+{c:"cut",n:["Мужская стрижка","Ерлер шаш қиюы"],d:["Классика или современная форма: мытьё головы, укладка и стайлинг.","Классикалық немесе заманауи форма: шашты жуу, қою және стайлинг."],t:45,p:7000},
+{c:"care",n:["Стрижка + оформление бороды","Шаш қию + сақал пішімдеу"],d:["Полный образ за один визит: стрижка, форма бороды и горячее полотенце.","Бір визитте толық образ: шаш қию, сақал пішімі және ыстық сүлгі."],t:75,p:11000},
+{c:"beard",n:["Королевское бритьё опасной бритвой","Қауіпті ұстарамен патшалық қыру"],d:["Горячий компресс, мягкая пена и безупречно гладкая кожа.","Ыстық компресс, жұмсақ көбік және мінсіз тегіс тері."],t:40,p:6000},
+{c:"cut",n:["Детская стрижка","Балалар шаш қиюы"],d:["Для мальчиков до 12 лет. Спокойно, аккуратно и без слёз.","12 жасқа дейінгі ұлдарға. Сабырлы, ұқыпты және жылатпай."],t:40,p:5000},
+{c:"care",n:["Камуфляж седины","Ақ шашты бүркемелеу"],d:["Естественный тон без эффекта окрашивания, держится 4–6 недель.","Бояу әсерінсіз табиғи реңк, 4–6 апта тұрады."],t:30,p:6500},
+{c:"beard",n:["Оформление бороды","Сақал пішімдеу"],d:["Моделирование формы, чёткие линии и уход маслом.","Пішінді келтіру, нақты сызықтар және майлы күтім."],t:30,p:5000},
+{c:"cut",n:["Фейд-стрижка","Фейд шаш қиюы"],d:["Плавный переход от кожи к длине, точная работа машинкой и бритвой.","Теріден ұзындыққа жұмсақ өту, машинка мен ұстарамен нақты жұмыс."],t:60,p:8000},
+{c:"care",n:["Отец + сын","Әке + ұл"],d:["Две стрижки подряд у двух мастеров. Выгоднее, чем по отдельности.","Екі шеберден қатарынан екі шаш қию. Бөлек алғаннан тиімдірек."],t:90,p:11500}
+];
+var BR=[
+{id:"arman",n:"Арман",r:["Топ-барбер","Топ-барбер"],y:["Стаж 6 лет","6 жыл тәжірибе"],s:["Фейды, классические стрижки, подбор формы под лицо.","Фейд, классикалық шаш қию, бетке сай форма таңдау."],img:"photo-1599351431202-1e0f0137899a"},
+{id:"timur",n:"Тимур",r:["Старший барбер","Аға барбер"],y:["Стаж 4 года","4 жыл тәжірибе"],s:["Борода, бритьё опасной бритвой, комплексы.","Сақал, қауіпті ұстарамен қыру, кешендер."],img:"photo-1621605815971-fbc98d665033"},
+{id:"daniyar",n:"Данияр",r:["Барбер-стилист","Барбер-стилист"],y:["Стаж 3 года","3 жыл тәжірибе"],s:["Укладка, текстура, детские стрижки, камуфляж седины.","Қою, текстура, балалар шаш қиюы, ақ шашты бүркемелеу."],img:"photo-1622286342621-4bd786c2447c"}
+];
+var RV=[
+{n:"Нурлан К.",t:["Хожу к Арману второй год. Фейд держится три недели, а эспрессо здесь лучше, чем в половине кофеен на Достык.","Арманға екінші жыл қатынаймын. Фейд үш апта тұрады, ал мұндағы эспрессо Достықтағы кофеханалардың жартысынан жақсы."]},
+{n:"Асхат М.",t:["Брал стрижку с бородой у Тимура. Бритьё опасной бритвой с горячим полотенцем как в кино. Записался онлайн за минуту, ждать не пришлось.","Тимурдан шаш пен сақал алдырдым. Ыстық сүлгімен ұстарамен қыру кинодағыдай. Онлайн бір минутта жазылдым, күтуге тура келмеді."]},
+{n:"Серик Б.",t:["Приводил сына на детскую стрижку, Данияр нашёл подход за пять минут. Чисто, тихо, парковка во дворе.","Ұлымды балалар шаш қиюына алып келдім, Данияр бес минутта тіл тапты. Таза, тыныш, аулада тұрақ бар."]}
+];
+var FQ=[
+{q:["Как можно оплатить?","Қалай төлеуге болады?"],a:["Принимаем Kaspi QR, Kaspi Red, банковские карты и наличные.","Kaspi QR, Kaspi Red, банк карталары мен қолма-қол ақшаны қабылдаймыз."]},
+{q:["Есть ли рядом парковка?","Жақын жерде тұрақ бар ма?"],a:["Да, бесплатная парковка во дворе здания и на улице у входа.","Иә, ғимарат ауласында және кіреберіс жанындағы көшеде тегін тұрақ бар."]},
+{q:["Как вы стерилизуете инструменты?","Құралдарды қалай зарарсыздандырасыздар?"],a:["После каждого гостя инструменты проходят дезинфекцию и обработку в УФ-стерилизаторе. Лезвия бритв одноразовые.","Әр қонақтан кейін құралдар дезинфекциядан өтіп, УК-стерилизаторда өңделеді. Ұстара жүздері бір реттік."]},
+{q:["Есть ли подарочные сертификаты?","Сыйлық сертификаттары бар ма?"],a:["Да, на любую сумму или конкретную услугу. Напишите нам в WhatsApp, оформим за пару минут.","Иә, кез келген соманы немесе нақты қызметті таңдауға болады. WhatsApp-қа жазыңыз, бірнеше минутта рәсімдейміз."]}
+];
+var S={l:"ru",tab:"all",svc:null,bar:"any",day:0,time:null,faq:0};
+var SLOTS=["10:00","11:30","13:00","15:00","16:30","18:00","19:30","21:00"];
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸"};
+var li=function(){try{if(window.lucide)window.lucide.createIcons()}catch(e){}};
+function L(){return S.l==="ru"?0:1}
+function dateOf(i){var d=new Date();d.setDate(d.getDate()+i);return ("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)}
+
+function statics(){
+ var t=T[S.l];document.documentElement.lang=S.l==="ru"?"ru":"kk";
+ document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.getAttribute("data-t")]});
+ $("#name").placeholder=t.namePh;
+ document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===S.l)});
+}
+function tabs(){
+ var t=T[S.l].tabs;
+ $("#tabs").innerHTML=["all","cut","beard","care"].map(function(k){return '<button class="tab'+(S.tab===k?" on":"")+'" data-k="'+k+'">'+t[k]+'</button>'}).join("");
+}
+function services(){
+ var t=T[S.l],i=L();
+ $("#svcGrid").innerHTML=SV.map(function(s,idx){return {s:s,i:idx}}).filter(function(o){return S.tab==="all"||o.s.c===S.tab}).map(function(o){
+  return '<article class="card"><h3>'+o.s.n[i]+'</h3><p>'+o.s.d[i]+'</p><div class="meta"><span><i data-lucide="clock"></i>'+o.s.t+' '+t.min+'</span><span class="price">'+fmt(o.s.p)+'</span></div><button class="btn sm" data-svc="'+o.i+'">'+t.pick+'</button></article>'}).join("");
+}
+function barbers(){
+ var t=T[S.l],i=L();
+ $("#barGrid").innerHTML=BR.map(function(b){
+  return '<article class="card bcard"><div class="ph"><img src="https://images.unsplash.com/'+b.img+'?auto=format&fit=crop&w=600&q=70" alt="'+b.n+'" loading="lazy" onerror="this.style.display=\'none\'"></div><div class="in"><h3>'+b.n+'</h3><div class="role">'+b.r[i]+' · '+b.y[i]+'</div><p>'+b.s[i]+'</p><button class="btn sm ghost" data-bar="'+b.id+'">'+t.book+'</button></div></article>'}).join("");
+}
+function reviews(){
+ var i=L();
+ $("#revGrid").innerHTML=RV.map(function(r){return '<article class="card rev"><div class="stars">★★★★★</div><p>«'+r.t[i]+'»</p><div class="who">'+r.n+', Алматы</div></article>'}).join("");
+}
+function faq(){
+ var i=L();
+ $("#faq").innerHTML=FQ.map(function(f,k){return '<div class="q'+(S.faq===k?" open":"")+'"><button data-q="'+k+'" aria-expanded="'+(S.faq===k)+'"><span>'+f.q[i]+'</span><i data-lucide="chevron-down"></i></button><div class="a"><p>'+f.a[i]+'</p></div></div>'}).join("");
+}
+function booking(){
+ var t=T[S.l],i=L();
+ var sel=$("#selSvc");
+ sel.innerHTML=SV.map(function(s,k){return '<option value="'+k+'">'+s.n[i]+' — '+fmt(s.p)+'</option>'}).join("");
+ sel.value=S.svc===null?"0":String(S.svc);
+ if(S.svc===null)S.svc=0;
+ var bars=[{id:"any",n:t.any}].concat(BR.map(function(b){return {id:b.id,n:b.n}}));
+ $("#barChips").innerHTML=bars.map(function(b){return '<button class="chip'+(S.bar===b.id?" on":"")+'" data-b="'+b.id+'">'+b.n+'</button>'}).join("");
+ $("#dayChips").innerHTML=t.days.map(function(d,k){return '<button class="chip'+(S.day===k?" on":"")+'" data-d="'+k+'">'+d+' ('+dateOf(k)+')</button>'}).join("");
+ $("#slots").innerHTML=SLOTS.map(function(s){return '<button class="chip'+(S.time===s?" on":"")+'" data-tm="'+s+'">'+s+'</button>'}).join("");
+ summary();
+}
+function info(){
+ var t=T[S.l],i=L(),s=SV[S.svc],b=S.bar==="any"?t.any:BR.filter(function(x){return x.id===S.bar})[0].n;
+ var first=$("#first").checked,price=first?Math.round(s.p*0.8):s.p;
+ var when=t.days[S.day]+" ("+dateOf(S.day)+")"+(S.time?", "+S.time:"");
+ return {s:s.n[i],b:b,w:when,n:$("#name").value.trim(),p:fmt(price),d:first,old:fmt(s.p),price:price,full:s.p};
+}
+function summary(){
+ var t=T[S.l],o=info();
+ $("#sumList").innerHTML="<dt>"+t.lSvc+"</dt><dd>"+o.s+"</dd><dt>"+t.lBar+"</dt><dd>"+o.b+"</dd><dt>"+t.lWhen+"</dt><dd>"+(S.time?o.w:"—")+"</dd>"+(o.d?"<dt>%</dt><dd>"+t.lDisc+"</dd>":"");
+ $("#oldP").textContent=o.d?o.old:"";
+ $("#oldP").style.textDecoration="line-through";
+ $("#newP").textContent=o.p;
+}
+function renderAll(){statics();tabs();services();barbers();booking();reviews();faq();li()}
+
+document.addEventListener("click",function(e){
+ var el=e.target.closest("button");if(!el)return;
+ var d=el.dataset;
+ if(d.l){S.l=d.l;renderAll();return}
+ if(d.k){S.tab=d.k;tabs();services();li();return}
+ if(d.svc!==undefined){S.svc=+d.svc;booking();$("#booking").scrollIntoView({behavior:"smooth"});return}
+ if(d.bar){S.bar=d.bar;booking();$("#booking").scrollIntoView({behavior:"smooth"});return}
+ if(d.b){S.bar=d.b;booking();return}
+ if(d.d){S.day=+d.d;booking();return}
+ if(d.tm){S.time=d.tm;booking();return}
+ if(d.q!==undefined){S.faq=S.faq===+d.q?-1:+d.q;faq();li();return}
+ if(el.id==="burger"){var o=$("#nav").classList.toggle("open");el.classList.toggle("open",o);el.setAttribute("aria-expanded",o);return}
+ if(el.id==="confirm"){
+  var f=info();
+  if(!S.time||!f.n){$("#err").textContent=T[S.l].err;return}
+  $("#err").textContent="";
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(T[S.l].msg(f)),"_blank","noopener");
+ }
+});
+document.querySelectorAll("#nav a").forEach(function(a){a.addEventListener("click",function(){$("#nav").classList.remove("open");$("#burger").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")})});
+$("#selSvc").addEventListener("change",function(e){S.svc=+e.target.value;summary()});
+$("#first").addEventListener("change",summary);
+$("#name").addEventListener("input",function(){$("#err").textContent=""});
+renderAll();
+})();
+</script>
+</body>
+</html>
